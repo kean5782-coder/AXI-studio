@@ -1,0 +1,15 @@
+# Only source files and the public documentation belong in this repository.
+/*
+!/.gitignore
+!/*.py
+!/AXI-Studio.spec
+!/requirements.txt
+!/README.md
+!/LICENSE
+!/THIRD_PARTY_NOTICES.md
+
+# Local Python settings can also contain secrets.
+/*.local.py
+/config.py
+/secrets.py
+/settings.py

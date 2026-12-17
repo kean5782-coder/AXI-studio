@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """Rasterize a bank of trained solder contours at the sample's pixel centres."""
 
 import math

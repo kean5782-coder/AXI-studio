@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """AXI Studio — локальная подготовка CAD и проверка рентгеновских снимков."""
 
 if __name__ == '__main__':
@@ -11,12 +12,14 @@ import os
 import sys
 import tkinter as tk
 import warnings
+import webbrowser
 from collections import Counter
 from copy import deepcopy
 from functools import partial
 from pathlib import Path
 from threading import Event
 from tkinter import filedialog, messagebox, simpledialog, ttk
+from tkinter.scrolledtext import ScrolledText
 from zipfile import ZipFile
 
 import numpy as np
@@ -138,6 +141,42 @@ def choose_layer(parent, names):
     return selected[0] if selected else None
 
 
+class AboutDialog(simpledialog.Dialog):
+    repository = 'https://github.com/kean5782-coder/AXI-studio'
+
+    def body(self, parent):
+        banner = tk.Frame(parent, bg=BG, padx=18, pady=12)
+        banner.pack(fill='x')
+        tk.Label(banner, text='AXI Studio', font=('Segoe UI', 18, 'bold'), bg=BG, fg=PNP).pack(anchor='w')
+        tk.Label(banner, text='Анализ рентгеновских снимков печатных плат', bg=BG, fg='white').pack(anchor='w')
+        tk.Label(banner, text='© 2026 kean5782-coder', bg=BG, fg=MUTED).pack(anchor='w', pady=(6, 0))
+        ttk.Label(parent, text='Только некоммерческое использование и бесплатное распространение',
+                  font=('Segoe UI', 10, 'bold'), padding=(12, 10), anchor='w').pack(fill='x')
+        self.terms = ScrolledText(parent, wrap='word', font=('Segoe UI', 10), width=80, height=14,
+                                  padx=12, pady=10, relief='flat')
+        self.terms.pack(fill='both', expand=True)
+        try:
+            license_text = Path(__file__).with_name('LICENSE').read_text(encoding='utf-8')
+        except (OSError, UnicodeError):
+            license_text = 'Не удалось прочитать LICENSE. Откройте текст лицензии в репозитории на GitHub.'
+        self.terms.insert('1.0', license_text)
+        self.terms.tag_configure('heading', font=('Segoe UI', 10, 'bold'), foreground='#15576b')
+        for i, line in enumerate(license_text.splitlines(), 1):
+            if i == 1 or line.partition('.')[0].isdigit():
+                self.terms.tag_add('heading', f'{i}.0', f'{i}.end')
+        self.terms.configure(state='disabled')
+        return self.terms
+
+    def buttonbox(self):
+        bar = ttk.Frame(self, padding=(9, 3, 9, 9))
+        bar.pack(fill='x')
+        button(bar, 'Репозиторий на GitHub', lambda: webbrowser.open(self.repository)).pack(side='left')
+        button(bar, 'Сторонние компоненты на GitHub', lambda: webbrowser.open(
+            self.repository + '/blob/main/THIRD_PARTY_NOTICES.md')).pack(side='left', padx=6)
+        button(bar, 'Закрыть', self.cancel).pack(side='right')
+        self.bind('<Escape>', self.cancel)
+
+
 class Studio(tk.Tk):
     def __init__(self):
         super().__init__()
@@ -194,11 +233,13 @@ class Studio(tk.Tk):
         button(header, "Сохранить", self.save).pack(side='right', padx=3)
         button(header, "Открыть JSON…", self.open_file).pack(side='right', padx=3)
         menu = ttk.Menubutton(header, text="Проект ▾")
-        popup = tk.Menu(menu, tearoff=False)
+        self.project_menu = tk.Menu(menu, tearoff=False)
         for label, cmd in [('Новый проект', self.new), ('Сохранить программу как…', lambda: self.save(True)),
                            ('Экспорт карты…', self.export_map)]:
-            popup.add_command(label=label, command=cmd)
-        menu.configure(menu=popup)
+            self.project_menu.add_command(label=label, command=cmd)
+        self.project_menu.add_separator()
+        self.project_menu.add_command(label='О программе…', command=lambda: AboutDialog(self, 'О программе'))
+        menu.configure(menu=self.project_menu)
         menu.pack(side='right', padx=2)
         self.tabs = ttk.Notebook(self)
         self.tabs.pack(fill='both', expand=True, padx=8)

@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """Запустить явно на Windows: python test_desktop.py. Проверяет рабочие окна Tk."""
 
 import csv
@@ -13,7 +14,7 @@ import cv2
 from PIL import Image, ImageColor
 from shapely.geometry import Point, box, mapping, shape
 
-from app import AlignmentDialog, GROUP_COLOR, PadDimensionsDialog, PnpDialog, Studio, ToneDialog
+from app import AboutDialog, AlignmentDialog, GROUP_COLOR, PadDimensionsDialog, PnpDialog, Studio, ToneDialog
 from cad import Board, IDENTITY, xy
 from contacts import contact_rule
 from imaging import NEUTRAL, adjust_photo
@@ -1317,6 +1318,17 @@ def run(destination):
                     if dialog.winfo_exists():
                         dialog.destroy()
             app.after(60, drive)
+        def check_about(dialog):
+            assert dialog.title() == 'О программе' and dialog.terms.winfo_ismapped()
+            text = dialog.terms.get('1.0', 'end-1c')
+            assert text == Path(__file__).with_name('LICENSE').read_text(encoding='utf-8')
+            assert dialog.repository in text and '© 2026 kean5782-coder' in text
+            assert dialog.terms.cget('state') == 'disabled'
+        with patch('app.webbrowser.open') as browser:
+            modal(AboutDialog, check_about)
+            app.project_menu.invoke('О программе…')
+            browser.assert_not_called()
+        assert not errors, errors
         modal(PnpDialog, lambda win: win.accept())
         with patch('app.filedialog.askopenfilename', return_value=str(pnp)):
             app.import_pnp()

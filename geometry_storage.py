@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """Lossless storage of large tables of trained polygons in recipe JSON."""
 
 import base64

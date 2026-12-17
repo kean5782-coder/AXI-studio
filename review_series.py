@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """Проверочный прогон ручной правки на уже совмещённых платах."""
 
 from collections import defaultdict

@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """Rasterize the visible Gerber outlines in one image for the Tk board view."""
 
 import cv2

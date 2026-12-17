@@ -1,3 +1,4 @@
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 """Локальные эталонные снимки и их привязки к компонентам платы."""
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor

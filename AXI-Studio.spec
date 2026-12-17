@@ -1,4 +1,5 @@
 # -*- mode: python ; coding: utf-8 -*-
+# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
 from importlib.metadata import distribution
 from pathlib import Path
 from shutil import copyfile
@@ -10,7 +11,7 @@ a = Analysis(
     ['app.py'],
     pathex=[],
     binaries=[],
-    datas=copy_metadata('gerbonara'),
+    datas=copy_metadata('gerbonara') + [('LICENSE', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

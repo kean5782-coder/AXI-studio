@@ -1,4 +1,5 @@
-# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
+# SPDX-FileCopyrightText: 2026 kean5782-coder
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Запустить явно на Windows: python test_desktop.py. Проверяет рабочие окна Tk."""
 
 import csv
@@ -1322,7 +1323,8 @@ def run(destination):
             assert dialog.title() == 'О программе' and dialog.terms.winfo_ismapped()
             text = dialog.terms.get('1.0', 'end-1c')
             assert text == Path(__file__).with_name('LICENSE').read_text(encoding='utf-8')
-            assert dialog.repository in text and '© 2026 kean5782-coder' in text
+            assert text.lstrip().startswith('GNU GENERAL PUBLIC LICENSE')
+            assert 'Version 3, 29 June 2007' in text and 'END OF TERMS AND CONDITIONS' in text
             assert dialog.terms.cget('state') == 'disabled'
         with patch('app.webbrowser.open') as browser:
             modal(AboutDialog, check_about)

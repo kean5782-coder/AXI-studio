@@ -1,4 +1,5 @@
-# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
+# SPDX-FileCopyrightText: 2026 kean5782-coder
+# SPDX-License-Identifier: GPL-3.0-or-later
 """AXI Studio — локальная подготовка CAD и проверка рентгеновских снимков."""
 
 if __name__ == '__main__':
@@ -150,7 +151,8 @@ class AboutDialog(simpledialog.Dialog):
         tk.Label(banner, text='AXI Studio', font=('Segoe UI', 18, 'bold'), bg=BG, fg=PNP).pack(anchor='w')
         tk.Label(banner, text='Анализ рентгеновских снимков печатных плат', bg=BG, fg='white').pack(anchor='w')
         tk.Label(banner, text='© 2026 kean5782-coder', bg=BG, fg=MUTED).pack(anchor='w', pady=(6, 0))
-        ttk.Label(parent, text='Только некоммерческое использование и бесплатное распространение',
+        ttk.Label(parent, text='GNU GPL версии 3 или новее. Программа предоставляется без гарантий.\n'
+                  'Вы можете изменять и распространять её на условиях этой лицензии.',
                   font=('Segoe UI', 10, 'bold'), padding=(12, 10), anchor='w').pack(fill='x')
         self.terms = ScrolledText(parent, wrap='word', font=('Segoe UI', 10), width=80, height=14,
                                   padx=12, pady=10, relief='flat')
@@ -162,7 +164,7 @@ class AboutDialog(simpledialog.Dialog):
         self.terms.insert('1.0', license_text)
         self.terms.tag_configure('heading', font=('Segoe UI', 10, 'bold'), foreground='#15576b')
         for i, line in enumerate(license_text.splitlines(), 1):
-            if i == 1 or line.partition('.')[0].isdigit():
+            if i == 1 or line.removeprefix('  ').partition('.')[0].isdigit():
                 self.terms.tag_add('heading', f'{i}.0', f'{i}.end')
         self.terms.configure(state='disabled')
         return self.terms

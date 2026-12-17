@@ -1,4 +1,5 @@
-# © 2026 kean5782-coder. AXI Studio — только для некоммерческого использования. См. LICENSE.
+# SPDX-FileCopyrightText: 2026 kean5782-coder
+# SPDX-License-Identifier: GPL-3.0-or-later
 """Измерения по порогу яркости в зарегистрированном рентгеновском кадре."""
 
 import hashlib
